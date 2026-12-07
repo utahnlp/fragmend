@@ -134,62 +134,6 @@ def extract_token_i_hidden_states_batch(
     
     return all_hidden_states
 
-# Working Experiment Code
-# def extract_token_i_hidden_states_batch(
-#         model: PreTrainedModel,
-#         tokenizer: PreTrainedTokenizer,
-#         inputs: Union[str, List[str]],
-#         token_idx_to_extract: int = -1,
-#         batch_size: int = 1,
-#         layers_to_extract: List[int] = None,
-#         return_dict: bool = True,
-#         verbose: bool = True,
-# ) -> torch.Tensor:
-#     device = model.device
-#     model.eval()
-
-#     if isinstance(inputs, str):
-#         inputs = [inputs]
-    
-#     if layers_to_extract is None:
-#         try:
-#             layers_to_extract = list(range(1, model.config.num_hidden_layers + 1))  # extract all but initial embeddings
-#         except AttributeError:
-#             layers_to_extract = list(range(1, model.config.text_config.num_hidden_layers + 1))
-#     all_hidden_states = {layer: [] for layer in layers_to_extract}
-
-#     with torch.no_grad():
-#         tokenized_inps = tokenizer(inputs, return_tensors="pt", padding=True, return_attention_mask=True)
-#         input_ids = tokenized_inps['input_ids']
-        
-#         attention_mask = tokenized_inps['attention_mask'].to(device)
-                
-#         if token_idx_to_extract == -1:
-#             relevant_indices = attention_mask.int().cumsum(dim=1).argmax(dim=1).to(device)
-#         else:
-#             relevant_indices = torch.tensor([token_idx_to_extract]*input_ids.size(0)).to(device)
-        
-#         try:
-#             outputs = model(input_ids.to(device), output_hidden_states=True, attention_mask=attention_mask)
-#         except:
-#             import pdb; pdb.set_trace()
-#             # from transformers import AutoModelForCausalLM
-#             # model2 = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.1-8B", torch_dtype=torch.bfloat16).to(device)
-        
-#         if relevant_indices is None:
-#             all_hidden_states = torch.stack([outputs.hidden_states[i] for i in layers_to_extract], dim=0)
-        
-#         # Expand the releavnt indices to match the dimensions of all_hidden_states
-#         relevant_indices_expanded = relevant_indices.unsqueeze(0).unsqueeze(-1)
-#         relevant_indices_expanded = relevant_indices_expanded.expand(len(layers_to_extract), len(inputs), 1).unsqueeze(-1).expand(-1,-1,-1, all_hidden_states.size(-1))
-       
-#         # Make sure that representations corresponding to the relevant indices are extracted
-#         all_hidden_states = torch.gather(all_hidden_states, dim=2, index=relevant_indices_expanded).squeeze(2)
-       
-#         all_hidden_states = all_hidden_states.permute(1,0,2) # (batch_size, num_layers, hidden_size)
-    
-#     return all_hidden_states
-
 
 
 def extract_vocab_hidden_states(
