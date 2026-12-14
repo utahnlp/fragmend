@@ -43,6 +43,13 @@ All interpretability-dependent vocabulary expansion scripts are provided under t
   sh run_*.sh
 ```
 
+To run the experimetns corresponding to BPE-expanded models, set the parameters per your experimental setting and directory according to the ones set in the config file (`src/xtokenization/configs/filepaths.py`). Once set, run:
+```console
+  cd src/xtokenization/analysis/bpe/
+  sh run_bpe_expansion_exp.sh
+```
+
+
 ## Questions?
 Please feel free to report an issue if you find any bugs. For quickest reply, email at maitrey.mehta@utah.edu.
 
