@@ -1,8 +1,5 @@
 # FragMend <img src="image.png" width="50" alt="icon">
 
- **Repository Under Construction**!   
-
-
 ## Installation
 Supported Python Version: 3.13+<br>
 To get started with the project, follow the steps mentioned below:
@@ -54,10 +51,9 @@ To run the experimetns corresponding to BPE-expanded models, set the parameters 
 Please feel free to report an issue if you find any bugs. For quickest reply, email at maitrey.mehta@utah.edu.
 
 ## To-Do
-
-- [ ] BPE-based experiments 
-- [ ] Evaluation scripts 
-- [ ] Model Loading Scripts 
+[x] BPE-based experiments
+[ ] Evaluation scripts
+[ ] Model Loading Scripts
 
 ## Models
 All vocabulary expanded models mentioned in our work are provided at [https://huggingface.co/buckets/caffeine96/fragmend](https://huggingface.co/buckets/caffeine96/fragmend)
