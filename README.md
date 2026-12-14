@@ -1,4 +1,4 @@
-# FragMend <img src="image.png" width="50" alt="icon">
+# FragMend 
 
 ## Installation
 Supported Python Version: 3.13+<br>
@@ -46,6 +46,26 @@ To run the experimetns corresponding to BPE-expanded models, set the parameters 
   sh run_bpe_expansion_exp.sh
 ```
 
+## Models
+All vocabulary expanded models mentioned in our work are provided at [https://huggingface.co/buckets/caffeine96/fragmend](https://huggingface.co/buckets/caffeine96/fragmend)
+
+### Loading Models 
+Here's how to load an expanded model for any experiment:
+```python
+from xtokenization.evaluation.model_utils import load_model_tokenizer
+
+EXPERIMENT_FOLDER="<PATH_TO_EXP_FOLDER>"
+
+model, tokenizer = load_model_tokenizer(
+                        model_name_or_path = "Qwen/Qwen3-30B-A3B-Instruct-2507", # HF Base Config
+                        tokenizer_path=EXPERIMENT_FOLDER/models/<exp_prefix>_tokenizer.pt/,
+                        intialization_path=EXPERIMENT_FOLDER/embeddings/, 
+                        embedding_calibrator_path=EXPERIMENT_FOLDER/calibrators/embedding_calibrator.pt, 
+                        lm_calibrator_path=EXPERIMENT_FOLDER/calibrators/lm_head_calibrator.pt, 
+                        num_new_words= # NUM_NEW_WORDS_ADDED_IN_VOCAB, Can be found in EXPERIMENT_FOLDER/metrics_other.json under "n_new_words" -> "expanded" 
+                        )
+```
+
 
 ## Questions?
 Please feel free to report an issue if you find any bugs. For quickest reply, email at maitrey.mehta@utah.edu.
@@ -53,18 +73,21 @@ Please feel free to report an issue if you find any bugs. For quickest reply, em
 ## To-Do
 [x] BPE-based experiments
 [ ] Evaluation scripts
-[ ] Model Loading Scripts
+[x] Model Loading Scripts
 
-## Models
-All vocabulary expanded models mentioned in our work are provided at [https://huggingface.co/buckets/caffeine96/fragmend](https://huggingface.co/buckets/caffeine96/fragmend)
+
+
+
 
 ---
 ## Cite Us
 ```bibtex
-@article{mehta2026defragmenting,
-  title={Defragmenting Language Models: An Interpretability-based Approach for Vocabulary Expansion},
-  author={Mehta, Maitrey and Subramani, Nishant and Xu, Zhichao and Gupta, Ashim and Srikumar, Vivek},
-  journal={arXiv preprint arXiv:2604.16656},
-  year={2026}
+@inproceedings{
+mehta2026defragmenting,
+title={Defragmenting Language Models: An Interpretability-based Approach for Vocabulary Expansion},
+author={Maitrey Mehta and Nishant Subramani and Zhichao Xu and Ashim Gupta and Vivek Srikumar},
+booktitle={Third Conference on Language Modeling},
+year={2026},
+url={https://openreview.net/forum?id=L51eBqvjLb}
 }
 ```
